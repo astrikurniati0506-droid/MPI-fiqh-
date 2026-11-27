@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عقد الزواج - الوسيلة التعليمية التفاعلية لمادة الفقه</title>
+    <!-- تحميل خط Cairo و Amiri من Google Fonts للوضوح وجمال الخط العربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        pixarBlue: '#2563EB',
+                        pixarSky: '#38BDF8',
+                        pixarGold: '#F59E0B',
+                        pixarAmber: '#FBBF24',
+                        pixarMint: '#10B981',
+                        pixarCoral: '#F43F5E',
+                        pixarPurple: '#8B5CF6',
+                        pixarCream: '#FFFDF7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيصات بصرية ثلاثية الأبعاد مستوحاة من أسلوب بيكسار */
+        body {
+            background: radial-gradient(circle at top right, #E0F2FE 0%, #FEF3C7 45%, #F3E8FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* بطاقات ثلاثية الأبعاد ذات عمق وظلال ناعمة */
+        .pixar-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border-radius: 28px;
+            box-shadow: 
+                0 14px 28px -6px rgba(30, 58, 138, 0.12),
+                0 6px 12px -4px rgba(30, 58, 138, 0.08),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .pixar-card-hover:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 
+                0 22px 38px -8px rgba(30, 58, 138, 0.18),
+                0 10px 18px -6px rgba(30, 58, 138, 0.1),
+                inset 0 2px 6px rgba(255, 255, 255, 1);
+        }
+
+        /* أزرار ثلاثية الأبعاد قابلة للضغط */
+        .pixar-btn {
+            border-radius: 20px;
+            font-weight: 800;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .pixar-btn:active {
+            transform: translateY(4px) scale(0.97);
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+            box-shadow: 0 6px 0 #1E3A8A, 0 12px 20px rgba(29, 78, 216, 0.3);
+            color: white;
+        }
+        .btn-blue:active {
+            box-shadow: 0 2px 0 #1E3A8A, 0 5px 10px rgba(29, 78, 216, 0.3);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+            box-shadow: 0 6px 0 #92400E, 0 12px 20px rgba(217, 119, 6, 0.3);
+            color: white;
+        }
+        .btn-gold:active {
+            box-shadow: 0 2px 0 #92400E, 0 5px 10px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-mint {
+            background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+            box-shadow: 0 6px 0 #065F46, 0 12px 20px rgba(5, 150, 105, 0.3);
+            color: white;
+        }
+        .btn-mint:active {
+            box-shadow: 0 2px 0 #065F46, 0 5px 10px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-coral {
+            background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+            box-shadow: 0 6px 0 #881337, 0 12px 20px rgba(225, 29, 72, 0.3);
+            color: white;
+        }
+        .btn-coral:active {
+            box-shadow: 0 2px 0 #881337, 0 5px 10px rgba(225, 29, 72, 0.3);
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #A78BFA 0%, #6D28D9 100%);
+            box-shadow: 0 6px 0 #4C1D95, 0 12px 20px rgba(109, 40, 217, 0.3);
+            color: white;
+        }
+        .btn-purple:active {
+            box-shadow: 0 2px 0 #4C1D95, 0 5px 10px rgba(109, 40, 217, 0.3);
+        }
+
+        /* حركة الطفو اللطيفة للعناصر الزخرفية */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: floatSlow 6s ease-in-out 2s infinite;
+        }
+
+        /* حركة ظهور الأقسام */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .section-enter {
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* نمط وضع الحفظ (إخفاء الكلمات المفتاحية) */
+        .memorize-blur {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            color: transparent !important;
+            border-radius: 10px;
+            padding: 2px 10px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #1E3A8A;
+            transition: all 0.25s ease;
+            display: inline-block;
+            margin: 0 2px;
+            position: relative;
+        }
+        .memorize-blur::after {
+            content: "؟";
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.9em;
+        }
+        .memorize-revealed {
+            background: #FEF3C7;
+            color: #B45309 !important;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-weight: 800;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.25s ease;
+        }
+
+        /* شريط التمرير الأنيق */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- عناصر خلفية زخرفية ثلاثية الأبعاد عائمة -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- هلال ذهبي ثلاثي الأبعاد -->
+        <svg class="absolute top-12 left-8 w-24 h-24 opacity-30 animate-float" viewBox="0 0 100 100">
+            <defs>
+                <radialGradient id="goldSphere" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#FDE68A"/>
+                    <stop offset="60%" stop-color="#F59E0B"/>
+                    <stop offset="100%" stop-color="#B45309"/>
+                </radialGradient>
+            </defs>
+            <path d="M55 12 A38 38 0 1 0 88 68 A30 30 0 1 1 55 12 Z" fill="url(#goldSphere)"/>
+        </svg>
+        <!-- نجمة إسلامية ثمانية ثلاثية الأبعاد -->
+        <svg class="absolute bottom-24 right-6 w-28 h-28 opacity-25 animate-float-delay" viewBox="0 0 100 100">
+            <defs>
+                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7DD3FC"/>
+                    <stop offset="100%" stop-color="#0284C7"/>
+                </linearGradient>
+            </defs>
+            <rect x="22" y="22" width="56" height="56" rx="8" fill="url(#skyGrad)"/>
+            <rect x="22" y="22" width="56" height="56" rx="8" transform="rotate(45 50 50)" fill="url(#skyGrad)"/>
+        </svg>
+    </div>
+
+    <!-- الحاوية الرئيسية للتطبيق -->
+    <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-screen">
+
+        <!-- الرأس العلوي (Header) بتصميم ثلاثي الأبعاد -->
+        <header class="pixar-card p-4 sm:p-6 mb-5 bg-gradient-to-l from-blue-600 via-indigo-600 to-purple-700 text-white border-none relative overflow-hidden">
+            <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-white/10 rounded-full blur-xl"></div>
+            <div class="absolute right-10 -top-12 w-36 h-36 bg-amber-400/20 rounded-full blur-lg"></div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+                <div class="flex items-center gap-4 text-center md:text-right">
+                    <!-- أيقونة كتاب الفقه ثلاثية الأبعاد -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 p-2 shadow-lg flex items-center justify-center shrink-0 transform -rotate-3">
+                        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14 drop-shadow">
+                            <rect x="10" y="8" width="44" height="48" rx="6" fill="#1E3A8A"/>
+                            <rect x="14" y="10" width="38" height="44" rx="4" fill="#FFFBEB"/>
+                            <path d="M14 10 H20 V54 H14 Z" fill="#F59E0B"/>
+                            <path d="M33 22 L36 28 L42 29 L37 33 L38 39 L33 36 L28 39 L29 33 L24 29 L30 28 Z" fill="#D97706"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="inline-block bg-amber-400 text-slate-900 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full mb-1 shadow">
+                            مادة الفقه • الصف الثالث المتوسط (معهد دار القلم ٣)
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl font-black tracking-tight drop-shadow-sm">
+                            الوسيلة التعليمية التفاعلية: عَقْدُ الزَّوَاجِ
+                        </h1>
+                        <p class="text-blue-100 text-xs sm:text-sm font-semibold mt-1">
+                            تعلّم • افهم • احفظ • والعب في بيئة تفاعلية ممتعة
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر التحكم بالصوت -->
+                <div class="flex items-center gap-2">
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="bg-white/20 hover:bg-white/30 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-2 transition shadow-inner border border-white/30">
+                        <span id="soundIcon">🔊</span>
+                        <span id="soundText">الصوت مفعل</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- شريط التنقل الرئيسي (6 قوائم أساسية) -->
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-6" aria-label="القائمة الرئيسية">
+            <button onclick="switchTab('guide')" id="tab-guide" class="nav-btn pixar-btn btn-blue py-3 px-3 text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>🧭</span>
+                <span>دليل الاستخدام</span>
+            </button>
+            <button onclick="switchTab('objectives')" id="tab-objectives" class="nav-btn pixar-btn bg-white text-slate-700 hover:bg-blue-50 shadow-md py-3 px-3 text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>🎯</span>
+                <span>أهداف التعلم</span>
+            </button>
+            <button onclick="switchTab('material')" id="tab-material" class="nav-btn pixar-btn bg-white text-slate-700 hover:bg-blue-50 shadow-md py-3 px-3 text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>📖</span>
+                <span>المادة الدراسية</span>
+            </button>
+            <button onclick="switchTab('games')" id="tab-games" class="nav-btn pixar-btn bg-white text-slate-700 hover:bg-blue-50 shadow-md py-3 px-3 text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>🎮</span>
+                <span>الألعاب التعليمية</span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-btn pixar-btn bg-white text-slate-700 hover:bg-blue-50 shadow-md py-3 px-3 text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>🏆</span>
+                <span>الاختبار التفاعلي</span>
+            </button>
+            <button onclick="switchTab('developer')" id="tab-developer" class="nav-btn pixar-btn bg-white text-slate-700 hover:bg-blue-50 shadow-md py-3 px-3 text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>👩‍🏫</span>
+                <span>المطوّرة</span>
+            </button>
+        </nav>
+
+        <!-- منطقة المحتوى الديناميكي -->
+        <main class="flex-grow">
+
+            <!-- 1. قسم دليل الاستخدام (Panduan Penggunaan) -->
+            <section id="section-guide" class="tab-section section-enter">
+                <div class="pixar-card p-6 sm:p-8">
+                    <div class="flex flex-col md:flex-row items-center gap-6 mb-8 bg-gradient-to-l from-sky-50 to-indigo-50 p-6 rounded-3xl border border-sky-100">
+                        <!-- شخصية مرشد ثلاثية الأبعاد (SVG) -->
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 animate-float">
+                            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                                <defs>
+                                    <radialGradient id="faceGrad" cx="40%" cy="35%" r="60%">
+                                        <stop offset="0%" stop-color="#FDE68A"/>
+                                        <stop offset="100%" stop-color="#F59E0B"/>
+                                    </radialGradient>
+                                    <linearGradient id="robeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#3B82F6"/>
+                                        <stop offset="100%" stop-color="#1D4ED8"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- الجسم -->
+                                <path d="M25 112 C25 85, 95 85, 95 112 Z" fill="url(#robeGrad)"/>
+                                <!-- الرأس -->
+                                <circle cx="60" cy="54" r="30" fill="url(#faceGrad)"/>
+                                <!-- القلنسوة / الكوفية -->
+                                <path d="M32 45 C32 22, 88 22, 88 45 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                                <!-- العيون الودودة -->
+                                <circle cx="50" cy="54" r="4.5" fill="#1E293B"/>
+                                <circle cx="48.5" cy="52.5" r="1.5" fill="#FFFFFF"/>
+                                <circle cx="70" cy="54" r="4.5" fill="#1E293B"/>
+                                <circle cx="68.5" cy="52.5" r="1.5" fill="#FFFFFF"/>
+                                <!-- الابتسامة -->
+                                <path d="M51 67 Q60 75 69 67" stroke="#92400E" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-black text-blue-900 mb-2">
+                                أهلاً بكم يا طلاب العلم في دليل الاستخدام! 🌟
+                            </h2>
+                            <p class="text-slate-600 text-base sm:text-lg leading-relaxed font-semibold">
+                                صُمِّمت هذه الوسيلة التعليمية لمساعدتكم على فهم وحفظ درس <span class="text-blue-600 font-extrabold">"عقد الزواج"</span> بطريقة تفاعلية ممتعة. اتبعوا الخطوات التالية لتحقيق أفضل استفادة:
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- خطوة 1 -->
+                        <div class="pixar-card pixar-card-hover p-5 bg-gradient-to-br from-white to-amber-50/70 border-amber-100">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400 text-white font-black text-xl flex items-center justify-center shadow mb-4">١</div>
+                            <h3 class="text-xl font-extrabold text-slate-800 mb-2">تعرّف على أهداف التعلم</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                ابدأ بالضغط على زر <strong>"أهداف التعلم"</strong> لتعرف المهارات والمعارف الفقهية المطلوب إتقانها في هذا الدرس.
+                            </p>
+                        </div>
+
+                        <!-- خطوة 2 -->
+                        <div class="pixar-card pixar-card-hover p-5 bg-gradient-to-br from-white to-blue-50/70 border-blue-100">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-500 text-white font-black text-xl flex items-center justify-center shadow mb-4">٢</div>
+                            <h3 class="text-xl font-extrabold text-slate-800 mb-2">اقرأ المادة وفعّل وضع الحفظ</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                انتقل إلى <strong>"المادة الدراسية"</strong> واقرأ النص الفقهي بتأنٍّ، ثم استخدم زر <strong>"وضع الحفظ التفاعلي"</strong> لإخفاء الكلمات المفتاحية واختبار ذاكرتك.
+                            </p>
+                        </div>
+
+                        <!-- خطوة 3 -->
+                        <div class="pixar-card pixar-card-hover p-5 bg-gradient-to-br from-white to-emerald-50/70 border-emerald-100">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-black text-xl flex items-center justify-center shadow mb-4">٣</div>
+                            <h3 class="text-xl font-extrabold text-slate-800 mb-2">العب ٤ ألعاب تعليمية شيّقة</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                في قسم <strong>"الألعاب التعليمية"</strong> ستجد ٤ ألعاب متنوعة (ترتيب العبارات، بطاقات الذاكرة، إكمال الفراغات، وفرز الأحكام) لترسيخ الحفظ بمتعة.
+                            </p>
+                        </div>
+
+                        <!-- خطوة 4 -->
+                        <div class="pixar-card pixar-card-hover p-5 bg-gradient-to-br from-white to-purple-50/70 border-purple-100">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500 text-white font-black text-xl flex items-center justify-center shadow mb-4">٤</div>
+                            <h3 class="text-xl font-extrabold text-slate-800 mb-2">اختبر نفسك واحصل على الوسام</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                بعد إتقان الحفظ، انتقل إلى <strong>"الاختبار التفاعلي"</strong> وأجب عن الأسئلة الخمسة لتحصل على نتيجتك الفورية ووسام التفوق.
+                            </p>
+                        </div>
+
+                        <!-- خطوة 5 -->
+                        <div class="pixar-card pixar-card-hover p-5 bg-gradient-to-br from-white to-rose-50/70 border-rose-100 md:col-span-2 lg:col-span-2 flex flex-col justify-center">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-12 h-12 rounded-2xl bg-rose-500 text-white font-black text-xl flex items-center justify-center shadow shrink-0">💡</div>
+                                <h3 class="text-xl font-extrabold text-slate-800">نصيحة معلم الفقه لكم:</h3>
+                            </div>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                احرصوا على فهم المعنى الإجمالي لكل فقرة قبل حفظها، وكرروا القراءة بصوت مسموع، فالفهم الصحيح هو مفتاح الحفظ المتقن الذي لا يُنسى!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button onclick="switchTab('objectives')" class="pixar-btn btn-gold px-8 py-4 text-lg inline-flex items-center gap-2">
+                            <span>ابدأ الرحلة التعليمية الآن</span>
+                            <span>⬅️</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. قسم أهداف التعلم (Tujuan Pembelajaran) -->
+            <section id="section-objectives" class="tab-section hidden section-enter">
+                <div class="pixar-card p-6 sm:p-10">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="inline-block bg-amber-100 text-amber-800 font-extrabold px-4 py-1.5 rounded-full text-sm mb-3">
+                            🎯 الغاية المنشودة من الدرس
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-slate-800">أهداف التعلم</h2>
+                        <p class="text-slate-500 mt-2 font-semibold">ماذا سنتعلم ونتقن في هذا الدرس المبارك؟</p>
+                    </div>
+
+                    <div class="max-w-3xl mx-auto space-y-5">
+                        <!-- الهدف الرئيسي -->
+                        <div class="pixar-card p-6 sm:p-8 bg-gradient-to-l from-amber-50 via-white to-blue-50 border-2 border-amber-200 relative overflow-hidden">
+                            <div class="flex flex-col sm:flex-row items-center gap-5">
+                                <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-4xl shadow-lg shrink-0">
+                                    🎓
+                                </div>
+                                <div class="text-center sm:text-right">
+                                    <h3 class="text-xl sm:text-2xl font-black text-blue-900 mb-2">الهدف العام للدرس:</h3>
+                                    <p class="text-lg sm:text-xl font-bold text-slate-700 leading-relaxed">
+                                        أن يفهم الطلاب ويحفظوا مادة <span class="text-blue-600 underline decoration-amber-400 decoration-4">عقد الزواج</span>، وأركانه (الإيجاب والقبول)، وشروط الإيجاب والقبول فهماً صحيحاً وحفظاً متقناً.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الأهداف التفصيلية -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                            <div class="pixar-card pixar-card-hover p-5 text-center bg-white">
+                                <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl font-black mb-3">١</div>
+                                <h4 class="font-extrabold text-lg text-slate-800 mb-1">بيان الركن الحقيقي</h4>
+                                <p class="text-sm text-slate-600">توضيح معنى رضا الطرفين وتوافق إرادتهما وكيفية التعبير عنهما.</p>
+                            </div>
+                            <div class="pixar-card pixar-card-hover p-5 text-center bg-white">
+                                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-black mb-3">٢</div>
+                                <h4 class="font-extrabold text-lg text-slate-800 mb-1">التمييز بين الإيجاب والقبول</h4>
+                                <p class="text-sm text-slate-600">معرفة ما يصدر أولاً (الإيجاب) وما يصدر ثانياً (القبول) بوصفهما ركني الزواج.</p>
+                            </div>
+                            <div class="pixar-card pixar-card-hover p-5 text-center bg-white">
+                                <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl font-black mb-3">٣</div>
+                                <h4 class="font-extrabold text-lg text-slate-800 mb-1">حفظ شروط الإيجاب والقبول</h4>
+                                <p class="text-sm text-slate-600">استيعاب شرطي تمييز المتعاقدين واتحاد مجلس الإيجاب والقبول.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button onclick="switchTab('material')" class="pixar-btn btn-blue px-8 py-4 text-lg inline-flex items-center gap-2">
+                            <span>الانتقال إلى المادة الدراسية</span>
+                            <span>📖</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. قسم المادة الدراسية (Materi - نص مطابق حرفياً بدون أي تغيير) -->
+            <section id="section-material" class="tab-section hidden section-enter">
+                <div class="pixar-card p-5 sm:p-8">
+                    <!-- شريط أدوات القراءة والحفظ -->
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 mb-6 border-b-2 border-slate-100">
+                        <div>
+                            <span class="inline-block bg-blue-100 text-blue-800 font-extrabold px-3 py-1 rounded-full text-xs mb-1">
+                                النص المقرر للحفظ والفهم
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-slate-800">المادة الدراسية: عقد الزواج</h2>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2.5">
+                            <!-- زر تفعيل وضع الحفظ -->
+                            <button id="memorizeModeBtn" onclick="toggleMemorizeMode()" class="pixar-btn btn-purple px-4 py-2.5 text-sm sm:text-base flex items-center gap-2">
+                                <span>🧠</span>
+                                <span id="memorizeBtnText">تفعيل وضع الحفظ (إخفاء الكلمات)</span>
+                            </button>
+                            <!-- أزرار تكبير/تصغير الخط -->
+                            <div class="flex items-center bg-slate-100 rounded-2xl p-1 border border-slate-200">
+                                <button onclick="changeFontSize(1)" class="px-3 py-1.5 font-black text-slate-700 hover:bg-white rounded-xl transition" title="تكبير الخط">أ+</button>
+                                <button onclick="changeFontSize(-1)" class="px-3 py-1.5 font-black text-slate-700 hover:bg-white rounded-xl transition" title="تصغير الخط">أ-</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تنبيه إرشادي عند تفعيل وضع الحفظ -->
+                    <div id="memorizeHint" class="hidden mb-5 bg-purple-50 border-2 border-purple-200 text-purple-900 px-4 py-3 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-between">
+                        <span>💡 وضع الحفظ مفعل! اضغط على أي مستطيل أزرق لإظهار الكلمة المخفية والتحقق من حفظك.</span>
+                        <button onclick="revealAllMemorize()" class="text-xs bg-purple-600 text-white px-3 py-1.5 rounded-xl hover:bg-purple-700">إظهار الكل</button>
+                    </div>
+
+                    <!-- حاوية النص الأصلي المطابق تماماً للمطلوب بدون أي تعديل في الكلمات -->
+                    <div id="matanContainer" class="bg-gradient-to-b from-amber-50/60 to-white p-6 sm:p-10 rounded-3xl border-2 border-amber-200/80 shadow-inner font-serif text-xl sm:text-2xl leading-loose text-slate-900 space-y-5">
+                        
+                        <div class="text-center mb-6">
+                            <h3 class="inline-block bg-gradient-to-l from-amber-500 to-yellow-500 text-white font-sans font-black text-2xl sm:text-3xl px-8 py-2.5 rounded-2xl shadow-md">
+                                عقد الزواج]
+                            </h3>
+                        </div>
+
+                        <p class="matan-line">
+                            الركن الحقيقي للزواج هو <span class="key-word">رضا الطرفين</span>، وتوافق <span class="key-word">ارادتهما</span> في الارتباط.
+                        </p>
+
+                        <p class="matan-line">
+                            ولما كان الرضا ونوافق الارادة من <span class="key-word">الامور النفسية</span> التي لا يطلع عليها، كان لابد من <span class="key-word">التعبير</span> الدال على التصميم على إنشاء الارتباط وايجاده.
+                        </p>
+
+                        <p class="matan-line">
+                            ويتمثل التعبير فيما يجري من <span class="key-word">عبارات</span> بين المتعاقدين.
+                        </p>
+
+                        <p class="matan-line">
+                            فما صدر <span class="key-word">أولا</span> من أحد المتعاقدين للتعبير عن ارادته في إنشاء الصلة الزوجية يسمى <span class="key-word">إيجابا</span>، ويقال: أنه أوجب.
+                        </p>
+
+                        <p class="matan-line">
+                            وما صدر <span class="key-word">ثانيا</span> من المتعاقد الاخر من العبارات الدالة على الرضا والموافقة يسمى <span class="key-word">قبولا</span>.
+                        </p>
+
+                        <p class="matan-line bg-blue-50/80 p-4 rounded-2xl border-r-4 border-blue-500">
+                            ومن ثم يقول الفقهاء: إن أركان الزواج (<span class="key-word">الايجاب، والقبول</span>) .
+                        </p>
+
+                        <div class="pt-4">
+                            <h4 class="font-sans font-black text-xl sm:text-2xl text-blue-900 bg-amber-100/80 inline-block px-5 py-2 rounded-2xl border border-amber-300">
+                                شروط الإيجاب والقبول (١) :
+                            </h4>
+                        </div>
+
+                        <p class="matan-line">
+                            ولا يحقق العقد وتترتب عليه <span class="key-word">الاثار الزوجية</span>، إلا إذا توافرت فيه الشروط الاتية:
+                        </p>
+
+                        <div class="space-y-4 pr-2 sm:pr-4">
+                            <p class="matan-line bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                ١ - <span class="key-word">تمييز المتعاقدين</span>: فإن كان أحدهما مجنونا أو صغيرا <span class="key-word">لا يميز</span> فان الزواج لا ينعقد.
+                            </p>
+
+                            <p class="matan-line bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                ٢ - <span class="key-word">اتجاد مجلس</span> الايجاب والقبول، بمعنى ألا يفصل بين الايجاب والقبول <span class="key-word">بكلام أجنبي</span>، أو بما يعد في العرف <span class="key-word">إعراضا وتشاغلا</span> عنه بغيره.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+                        <button onclick="switchTab('objectives')" class="pixar-btn bg-slate-200 text-slate-700 px-6 py-3 text-base">
+                            ➡️ السابق: أهداف التعلم
+                        </button>
+                        <button onclick="switchTab('games')" class="pixar-btn btn-mint px-8 py-3.5 text-lg flex items-center gap-2">
+                            <span>اختبر حفظك مع ٤ ألعاب ممتعة</span>
+                            <span>🎮</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. قسم الألعاب التعليمية (4 ألعاب تفاعلية متنوعة) -->
+            <section id="section-games" class="tab-section hidden section-enter">
+                <div class="pixar-card p-5 sm:p-8">
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold px-4 py-1 rounded-full text-sm mb-2">
+                            🎮 التعلّم باللعب
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-800">اختر لعبتك المفضلة لترسيخ الدرس!</h2>
+                    </div>
+
+                    <!-- أزرار اختيار الألعاب الأربعة -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+                        <button onclick="selectGame(1)" id="game-btn-1" class="game-selector pixar-btn btn-blue p-4 text-right flex items-center gap-3">
+                            <span class="text-3xl">🧩</span>
+                            <div>
+                                <div class="font-black text-base">اللعبة ١: ترتيب النص</div>
+                                <div class="text-xs opacity-90 font-normal">رتّب جمل الدرس بالتسلسل</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectGame(2)" id="game-btn-2" class="game-selector pixar-btn bg-white text-slate-800 border-2 border-slate-100 p-4 text-right flex items-center gap-3">
+                            <span class="text-3xl">🃏</span>
+                            <div>
+                                <div class="font-black text-base">اللعبة ٢: بطاقات الذاكرة</div>
+                                <div class="text-xs text-slate-500 font-normal">طابق المصطلح بتعريفه</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectGame(3)" id="game-btn-3" class="game-selector pixar-btn bg-white text-slate-800 border-2 border-slate-100 p-4 text-right flex items-center gap-3">
+                            <span class="text-3xl">✍️</span>
+                            <div>
+                                <div class="font-black text-base">اللعبة ٣: أكمل الفراغات</div>
+                                <div class="text-xs text-slate-500 font-normal">اختر الكلمة المناسبة للنص</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectGame(4)" id="game-btn-4" class="game-selector pixar-btn bg-white text-slate-800 border-2 border-slate-100 p-4 text-right flex items-center gap-3">
+                            <span class="text-3xl">⚖️</span>
+                            <div>
+                                <div class="font-black text-base">اللعبة ٤: ينعقد أم لا؟</div>
+                                <div class="text-xs text-slate-500 font-normal">تحدّي شروط العقد</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- حاوية اللعبة ١: ترتيب العبارات (Sentence Ordering) -->
+                    <div id="game-panel-1" class="game-panel bg-blue-50/60 p-5 sm:p-7 rounded-3xl border-2 border-blue-100">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-black text-blue-900">🧩 لعبة ترتيب عبارات الدرس</h3>
+                                <p class="text-sm text-slate-600 font-semibold">اضغط على الجمل بالترتيب الصحيح كما وردت في نص "عقد الزواج":</p>
+                            </div>
+                            <button onclick="initGame1()" class="pixar-btn btn-gold px-4 py-2 text-sm">🔄 إعادة الترتيب</button>
+                        </div>
+
+                        <!-- منطقة الجمل المرتبة من قبل الطالب -->
+                        <div class="mb-5">
+                            <div class="text-xs font-extrabold text-blue-700 mb-2">الترتيب الذي اخترته (اضغط على الجملة لإزالتها):</div>
+                            <div id="g1-selected" class="min-h-[140px] bg-white p-4 rounded-2xl border-2 border-dashed border-blue-300 space-y-2">
+                                <p class="text-slate-400 text-center py-8 text-sm">اضغط على البطاقات في الأسفل لبدء الترتيب...</p>
+                            </div>
+                        </div>
+
+                        <!-- منطقة الجمل المبعثرة -->
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-600 mb-2">الجمل المبعثرة (اضغط بالترتيب من ١ إلى ٦):</div>
+                            <div id="g1-pool" class="grid grid-cols-1 gap-2.5"></div>
+                        </div>
+
+                        <div id="g1-feedback" class="mt-4 hidden p-4 rounded-2xl font-bold text-center text-lg"></div>
+                    </div>
+
+                    <!-- حاوية اللعبة ٢: بطاقات الذاكرة والمطابقة (Matching Cards) -->
+                    <div id="game-panel-2" class="game-panel hidden bg-amber-50/60 p-5 sm:p-7 rounded-3xl border-2 border-amber-100">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-black text-amber-900">🃏 لعبة مطابقة المفاهيم الفقهية</h3>
+                                <p class="text-sm text-slate-600 font-semibold">اختر المصطلح من العمود الأيمن ثم اختر معناه الصحيح من العمود الأيسر:</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span id="g2-score" class="bg-white px-4 py-1.5 rounded-xl font-black text-amber-700 shadow-sm">المطابقات: ٠ / ٥</span>
+                                <button onclick="initGame2()" class="pixar-btn btn-gold px-4 py-2 text-sm">🔄 لعبة جديدة</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                            <div>
+                                <h4 class="font-extrabold text-amber-800 mb-2 text-center">المصطلح / الركن / الشرط</h4>
+                                <div id="g2-terms" class="space-y-3"></div>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-blue-800 mb-2 text-center">الشرح من النص</h4>
+                                <div id="g2-defs" class="space-y-3"></div>
+                            </div>
+                        </div>
+                        <div id="g2-feedback" class="mt-5 hidden p-4 rounded-2xl font-bold text-center text-lg bg-emerald-100 text-emerald-800"></div>
+                    </div>
+
+                    <!-- حاوية اللعبة ٣: إكمال الفراغات (Fill in the Blanks) -->
+                    <div id="game-panel-3" class="game-panel hidden bg-purple-50/60 p-5 sm:p-7 rounded-3xl border-2 border-purple-100">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-black text-purple-900">✍️ لعبة إكمال النص المفقود</h3>
+                                <p class="text-sm text-slate-600 font-semibold">اضغط على الكلمة المناسبة من بنك الكلمات لملء الفراغ المظلل:</p>
+                            </div>
+                            <button onclick="initGame3()" class="pixar-btn btn-purple px-4 py-2 text-sm">🔄 إعادة المحاولة</button>
+                        </div>
+
+                        <!-- بنك الكلمات -->
+                        <div id="g3-wordbank" class="flex flex-wrap justify-center gap-2.5 bg-white p-4 rounded-2xl shadow-sm border border-purple-200 mb-5"></div>
+
+                        <!-- النص ذو الفراغات -->
+                        <div id="g3-text" class="bg-white p-6 rounded-2xl border-2 border-purple-100 font-serif text-xl sm:text-2xl leading-loose text-slate-800 space-y-4"></div>
+
+                        <div id="g3-feedback" class="mt-4 hidden p-4 rounded-2xl font-bold text-center text-lg"></div>
+                    </div>
+
+                    <!-- حاوية اللعبة ٤: فرز الأحكام (ينعقد أم لا ينعقد؟) -->
+                    <div id="game-panel-4" class="game-panel hidden bg-emerald-50/60 p-5 sm:p-7 rounded-3xl border-2 border-emerald-100">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-black text-emerald-900">⚖️ تحدّي الفقيه الصغير: ينعقد أم لا ينعقد؟</h3>
+                                <p class="text-sm text-slate-600 font-semibold">اقرأ الحالة المعروضة واحكم عليها بناءً على شروط الإيجاب والقبول:</p>
+                            </div>
+                            <div class="bg-white px-4 py-2 rounded-2xl font-black text-emerald-700 shadow-sm">
+                                النقاط: <span id="g4-score">0</span>
+                            </div>
+                        </div>
+
+                        <div id="g4-card" class="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-md border-2 border-emerald-200 text-center">
+                            <span id="g4-counter" class="inline-block bg-slate-100 text-slate-600 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+                                الحالة ١ من ٥
+                            </span>
+                            <p id="g4-question" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-relaxed mb-6 min-h-[80px] flex items-center justify-center">
+                                <!-- نص الحالة -->
+                            </p>
+
+                            <div id="g4-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <button onclick="answerGame4(true)" class="pixar-btn btn-mint py-4 px-6 text-lg flex items-center justify-center gap-2">
+                                    <span>✅</span>
+                                    <span>ينعقد الزواج</span>
+                                </button>
+                                <button onclick="answerGame4(false)" class="pixar-btn btn-coral py-4 px-6 text-lg flex items-center justify-center gap-2">
+                                    <span>❌</span>
+                                    <span>لا ينعقد الزواج</span>
+                                </button>
+                            </div>
+
+                            <div id="g4-feedback" class="mt-5 hidden p-4 rounded-2xl font-bold text-base"></div>
+                            <button id="g4-next-btn" onclick="nextGame4()" class="hidden mt-4 pixar-btn btn-blue px-6 py-2.5 text-base">
+                                الحالة التالية ⬅️
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 5. قسم الاختبار التفاعلي (Kuis - 5 أسئلة اختيار من متعدد بـ 3 خيارات) -->
+            <section id="section-quiz" class="tab-section hidden section-enter">
+                <div class="pixar-card p-6 sm:p-10 max-w-4xl mx-auto">
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-amber-100 text-amber-800 font-extrabold px-4 py-1 rounded-full text-sm mb-2">
+                            🏆 التقييم النهائي
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-800">الاختبار التفاعلي في عقد الزواج</h2>
+                        <p class="text-slate-500 font-semibold mt-1">أجب عن الأسئلة الخمسة التالية باختيار الإجابة الصحيحة:</p>
+                    </div>
+
+                    <!-- حاوية الأسئلة -->
+                    <div id="quiz-container">
+                        <!-- شريط التقدم -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-xs font-extrabold text-slate-500 mb-1.5">
+                                <span id="quiz-progress-text">السؤال ١ من ٥</span>
+                                <span id="quiz-score-live">النتيجة الحالية: ٠</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                                <div id="quiz-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-blue-600 rounded-full transition-all duration-300" style="width: 20%"></div>
+                            </div>
+                        </div>
+
+                        <!-- بطاقة السؤال -->
+                        <div class="bg-gradient-to-br from-blue-50/70 to-indigo-50/70 p-6 sm:p-8 rounded-3xl border-2 border-blue-100 mb-5">
+                            <h3 id="quiz-question-text" class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed mb-6">
+                                <!-- نص السؤال -->
+                            </h3>
+
+                            <div id="quiz-options" class="space-y-3.5">
+                                <!-- الخيارات الثلاثة -->
+                            </div>
+                        </div>
+
+                        <div id="quiz-feedback" class="hidden p-4 rounded-2xl font-bold text-center text-base mb-4"></div>
+
+                        <div class="text-left">
+                            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden pixar-btn btn-blue px-8 py-3 text-base">
+                                السؤال التالي ⬅️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- شاشة النتيجة النهائية -->
+                    <div id="quiz-result" class="hidden text-center py-6">
+                        <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-6xl shadow-xl mb-4 animate-float">
+                            🏅
+                        </div>
+                        <h3 class="text-3xl font-black text-slate-800 mb-2">أحسنت! لقد أتممت الاختبار</h3>
+                        <p id="quiz-result-message" class="text-lg font-bold text-slate-600 mb-6"></p>
+                        
+                        <div class="inline-block bg-blue-50 border-2 border-blue-200 rounded-3xl px-10 py-6 mb-8">
+                            <div class="text-sm font-extrabold text-blue-700 mb-1">درجتك النهائية</div>
+                            <div id="quiz-final-score" class="text-5xl font-black text-blue-900">100 / 100</div>
+                        </div>
+
+                        <div>
+                            <button onclick="resetQuiz()" class="pixar-btn btn-gold px-8 py-3.5 text-lg">
+                                🔄 إعادة الاختبار مرة أخرى
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. قسم المطوّرة (Pengembang) -->
+            <section id="section-developer" class="tab-section hidden section-enter">
+                <div class="pixar-card p-6 sm:p-10 max-w-3xl mx-auto text-center relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-32 bg-gradient-to-l from-blue-600 via-indigo-600 to-purple-600"></div>
+                    
+                    <div class="relative z-10 pt-10">
+                        <!-- صورة رمزية ثلاثية الأبعاد للمعلمة / المطورة (SVG) -->
+                        <div class="w-36 h-36 mx-auto rounded-full bg-white p-2 shadow-xl mb-5">
+                            <div class="w-full h-full rounded-full bg-gradient-to-b from-amber-100 to-amber-200 flex items-center justify-center overflow-hidden">
+                                <svg viewBox="0 0 120 120" class="w-32 h-32">
+                                    <defs>
+                                        <linearGradient id="hijabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#8B5CF6"/>
+                                            <stop offset="100%" stop-color="#4C1D95"/>
+                                        </linearGradient>
+                                        <radialGradient id="skinGrad" cx="40%" cy="35%" r="60%">
+                                            <stop offset="0%" stop-color="#FDE68A"/>
+                                            <stop offset="100%" stop-color="#F59E0B"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <!-- الحجاب -->
+                                    <path d="M22 115 C22 50, 32 22, 60 22 C88 22, 98 50, 98 115 Z" fill="url(#hijabGrad)"/>
+                                    <!-- الوجه -->
+                                    <ellipse cx="60" cy="56" rx="22" ry="25" fill="url(#skinGrad)"/>
+                                    <!-- العيون -->
+                                    <circle cx="52" cy="54" r="3.5" fill="#1E293B"/>
+                                    <circle cx="51" cy="53" r="1.2" fill="#FFFFFF"/>
+                                    <circle cx="68" cy="54" r="3.5" fill="#1E293B"/>
+                                    <circle cx="67" cy="53" r="1.2" fill="#FFFFFF"/>
+                                    <!-- الابتسامة -->
+                                    <path d="M53 66 Q60 72 67 66" stroke="#92400E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <span class="inline-block bg-purple-100 text-purple-800 font-extrabold px-4 py-1 rounded-full text-sm mb-2">
+                            بطاقة مطوّرة الوسيلة التعليمية
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-1">
+                            أستري كورنياتي
+                        </h2>
+                        <p class="text-base font-bold text-slate-500 mb-6">Astri Kurniati</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-right max-w-xl mx-auto">
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                <div class="text-xs font-extrabold text-blue-600 mb-1">المؤسسة التعليمية</div>
+                                <div class="font-extrabold text-slate-800 text-base">
+                                    معهد دار القلم ٣ الإسلامي - فرع ذا العزة
+                                </div>
+                                <div class="text-xs text-slate-500 mt-0.5">Pondok Pesantren Daar El Qolam 3 Kampus Dza'izza</div>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                <div class="text-xs font-extrabold text-amber-600 mb-1">التخصص والمادة</div>
+                                <div class="font-extrabold text-slate-800 text-base">
+                                    مادة الفقه - الصف الثالث المتوسط
+                                </div>
+                                <div class="text-xs text-slate-500 mt-0.5">الوسائل التعليمية الرقمية التفاعلية</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-100 text-slate-500 text-sm font-semibold">
+                            "نسأل الله أن ينفع بهذا العمل طلاب العلم ويجعله خالصاً لوجهه الكريم"
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- التذييل السفلي -->
+        <footer class="mt-8 text-center text-xs sm:text-sm text-slate-500 font-bold pb-4">
+            جميع الحقوق محفوظة © ٢٠٢٦ • معهد دار القلم ٣ الإسلامي - فرع ذا العزة (مادة الفقه)
+        </footer>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. نظام المؤثرات الصوتية المدمج (Web Audio API) بدون روابط خارجية
+           ========================================================= */
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundText').textContent = soundEnabled ? 'الصوت مفعل' : 'الصوت مكتوم';
+            if (soundEnabled) playTone('click');
+        }
+
+        /* =========================================================
+           2. التنقل بين الأقسام الرئيسية (Navigation)
+           ========================================================= */
+        function switchTab(tabName) {
+            playTone('click');
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // إظهار القسم المطلوب
+            const activeSection = document.getElementById('section-' + tabName);
+            activeSection.classList.remove('hidden');
+            activeSection.classList.remove('section-enter');
+            void activeSection.offsetWidth; // إعادة تفعيل الأنيميشن
+            activeSection.classList.add('section-enter');
+
+            // تحديث شكل أزرار التنقل
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('btn-blue');
+                btn.classList.add('bg-white', 'text-slate-700', 'shadow-md');
+            });
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'shadow-md');
+            activeBtn.classList.add('btn-blue');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           3. أدوات المادة الدراسية (وضع الحفظ + حجم الخط)
+           ========================================================= */
+        let isMemorizeActive = false;
+        let currentFontScale = 1; // 0: normal, 1: large, 2: x-large
+
+        function toggleMemorizeMode() {
+            playTone('click');
+            isMemorizeActive = !isMemorizeActive;
+            const keywords = document.querySelectorAll('.key-word');
+            const btnText = document.getElementById('memorizeBtnText');
+            const hint = document.getElementById('memorizeHint');
+
+            if (isMemorizeActive) {
+                btnText.textContent = 'إيقاف وضع الحفظ';
+                hint.classList.remove('hidden');
+                keywords.forEach(el => {
+                    el.classList.remove('memorize-revealed');
+                    el.classList.add('memorize-blur');
+                    el.onclick = function() {
+                        playTone('click');
+                        this.classList.toggle('memorize-blur');
+                        this.classList.toggle('memorize-revealed');
+                    };
+                });
+            } else {
+                btnText.textContent = 'تفعيل وضع الحفظ (إخفاء الكلمات)';
+                hint.classList.add('hidden');
+                keywords.forEach(el => {
+                    el.classList.remove('memorize-blur', 'memorize-revealed');
+                    el.onclick = null;
+                });
+            }
+        }
+
+        function revealAllMemorize() {
+            playTone('correct');
+            document.querySelectorAll('.key-word').forEach(el => {
+                el.classList.remove('memorize-blur');
+                el.classList.add('memorize-revealed');
+            });
+        }
+
+        function changeFontSize(delta) {
+            playTone('click');
+            const container = document.getElementById('matanContainer');
+            const sizes = ['text-lg sm:text-xl', 'text-xl sm:text-2xl', 'text-2xl sm:text-3xl'];
+            currentFontScale = Math.max(0, Math.min(2, currentFontScale + delta));
+            container.className = container.className.replace(/text-(lg|xl|2xl) sm:text-(xl|2xl|3xl)/g, sizes[currentFontScale]);
+        }
+
+        /* =========================================================
+           4. الألعاب التعليمية الأربعة (4 Interactive Games)
+           ========================================================= */
+        function selectGame(gameNum) {
+            playTone('click');
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('game-panel-' + gameNum).classList.remove('hidden');
+
+            document.querySelectorAll('.game-selector').forEach(btn => {
+                btn.classList.remove('btn-blue');
+                btn.classList.add('bg-white', 'text-slate-800', 'border-2', 'border-slate-100');
+            });
+            const activeBtn = document.getElementById('game-btn-' + gameNum);
+            activeBtn.classList.remove('bg-white', 'text-slate-800', 'border-2', 'border-slate-100');
+            activeBtn.classList.add('btn-blue');
+        }
+
+        /* --- اللعبة ١: ترتيب عبارات النص --- */
+        const g1CorrectOrder = [
+            "الركن الحقيقي للزواج هو رضا الطرفين، وتوافق ارادتهما في الارتباط.",
+            "ولما كان الرضا ونوافق الارادة من الامور النفسية التي لا يطلع عليها، كان لابد من التعبير الدال على التصميم على إنشاء الارتباط وايجاده.",
+            "ويتمثل التعبير فيما يجري من عبارات بين المتعاقدين.",
+            "فما صدر أولا من أحد المتعاقدين للتعبير عن ارادته في إنشاء الصلة الزوجية يسمى إيجابا، ويقال: أنه أوجب.",
+            "وما صدر ثانيا من المتعاقد الاخر من العبارات الدالة على الرضا والموافقة يسمى قبولا.",
+            "ومن ثم يقول الفقهاء: إن أركان الزواج (الايجاب، والقبول) ."
+        ];
+        let g1UserSelection = [];
+
+        function initGame1() {
+            g1UserSelection = [];
+            document.getElementById('g1-feedback').classList.add('hidden');
+            renderGame1();
+        }
+
+        function renderGame1() {
+            const selectedBox = document.getElementById('g1-selected');
+            const poolBox = document.getElementById('g1-pool');
+
+            if (g1UserSelection.length === 0) {
+                selectedBox.innerHTML = '<p class="text-slate-400 text-center py-8 text-sm">اضغط على البطاقات في الأسفل لبدء الترتيب...</p>';
+            } else {
+                selectedBox.innerHTML = g1UserSelection.map((text, idx) => `
+                    <div onclick="removeG1Item(${idx})" class="cursor-pointer bg-blue-600 text-white p-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-between shadow hover:bg-blue-700 transition">
+                        <span><span class="bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-lg ml-2 font-black">${idx + 1}</span> ${text}</span>
+                        <span class="text-xs bg-white/20 px-2 py-1 rounded">إزالة ✕</span>
+                    </div>
+                `).join('');
+            }
+
+            // الجمل المتبقية مبعثرة
+            const remaining = g1CorrectOrder.filter(item => !g1UserSelection.includes(item));
+            const shuffled = [...remaining].sort(() => Math.random() - 0.5);
+
+            poolBox.innerHTML = shuffled.map(text => `
+                <button onclick="selectG1Item('${text.replace(/'/g, "\\'")}')" class="text-right bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 p-3.5 rounded-xl font-bold text-slate-800 text-sm sm:text-base shadow-sm transition">
+                    🔹 ${text}
+                </button>
+            `).join('');
+
+            // التحقق عند اكتمال الاختيار
+            if (g1UserSelection.length === g1CorrectOrder.length) {
+                const isAllCorrect = g1UserSelection.every((val, i) => val === g1CorrectOrder[i]);
+                const fb = document.getElementById('g1-feedback');
+                fb.classList.remove('hidden');
+                if (isAllCorrect) {
+                    playTone('correct');
+                    fb.className = 'mt-4 p-4 rounded-2xl font-black text-center text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-300';
+                    fb.textContent = '🎉 ممتاز! لقد رتبت فقرات الدرس ترتيباً صحيحاً بالكامل!';
+                } else {
+                    playTone('wrong');
+                    fb.className = 'mt-4 p-4 rounded-2xl font-bold text-center text-base bg-rose-100 text-rose-800 border-2 border-rose-300';
+                    fb.textContent = '❌ يوجد خطأ في التسلسل، اضغط على الجمل لإزالتها وإعادة الترتيب الصحيح.';
+                }
+            }
+        }
+
+        function selectG1Item(text) {
+            playTone('click');
+            g1UserSelection.push(text);
+            renderGame1();
+        }
+
+        function removeG1Item(idx) {
+            playTone('click');
+            g1UserSelection.splice(idx, 1);
+            document.getElementById('g1-feedback').classList.add('hidden');
+            renderGame1();
+        }
+
+        /* --- اللعبة ٢: مطابقة المفاهيم الفقهية --- */
+        const g2Pairs = [
+            { id: 1, term: "الركن الحقيقي للزواج", def: "رضا الطرفين وتوافق إرادتهما في الارتباط" },
+            { id: 2, term: "الإيجاب", def: "ما صدر أولاً من أحد المتعاقدين للتعبير عن إرادته" },
+            { id: 3, term: "القبول", def: "ما صدر ثانياً من المتعاقد الآخر دالاً على الرضا والموافقة" },
+            { id: 4, term: "تمييز المتعاقدين", def: "ألا يكون أحدهما مجنوناً أو صغيراً لا يميز" },
+            { id: 5, term: "اتحاد مجلس العقد", def: "ألا يفصل بين الإيجاب والقبول بكلام أجنبي أو إعراض" }
+        ];
+        let g2SelectedTerm = null;
+        let g2MatchedIds = [];
+
+        function initGame2() {
+            g2SelectedTerm = null;
+            g2MatchedIds = [];
+            document.getElementById('g2-score').textContent = 'المطابقات: ٠ / ٥';
+            document.getElementById('g2-feedback').classList.add('hidden');
+
+            const termsDiv = document.getElementById('g2-terms');
+            const defsDiv = document.getElementById('g2-defs');
+
+            const shuffledTerms = [...g2Pairs].sort(() => Math.random() - 0.5);
+            const shuffledDefs = [...g2Pairs].sort(() => Math.random() - 0.5);
+
+            termsDiv.innerHTML = shuffledTerms.map(item => `
+                <button id="g2-term-${item.id}" onclick="selectG2Term(${item.id})" class="w-full p-4 rounded-2xl bg-white border-2 border-amber-200 font-extrabold text-slate-800 shadow-sm hover:bg-amber-100 transition text-right">
+                    📌 ${item.term}
+                </button>
+            `).join('');
+
+            defsDiv.innerHTML = shuffledDefs.map(item => `
+                <button id="g2-def-${item.id}" onclick="selectG2Def(${item.id})" class="w-full p-4 rounded-2xl bg-white border-2 border-blue-200 font-bold text-slate-700 shadow-sm hover:bg-blue-100 transition text-right text-sm sm:text-base">
+                    ✨ ${item.def}
+                </button>
+            `).join('');
+        }
+
+        function selectG2Term(id) {
+            if (g2MatchedIds.includes(id)) return;
+            playTone('click');
+            g2SelectedTerm = id;
+            document.querySelectorAll('[id^="g2-term-"]').forEach(el => {
+                if (!el.disabled) el.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-100');
+            });
+            document.getElementById('g2-term-' + id).classList.add('ring-4', 'ring-amber-400', 'bg-amber-100');
+        }
+
+        function selectG2Def(defId) {
+            if (!g2SelectedTerm || g2MatchedIds.includes(defId)) return;
+
+            if (g2SelectedTerm === defId) {
+                playTone('correct');
+                g2MatchedIds.push(defId);
+                const tBtn = document.getElementById('g2-term-' + defId);
+                const dBtn = document.getElementById('g2-def-' + defId);
+
+                tBtn.disabled = true;
+                dBtn.disabled = true;
+                tBtn.className = 'w-full p-4 rounded-2xl bg-emerald-500 text-white font-extrabold shadow text-right opacity-90';
+                dBtn.className = 'w-full p-4 rounded-2xl bg-emerald-500 text-white font-bold shadow text-right text-sm sm:text-base opacity-90';
+
+                g2SelectedTerm = null;
+                document.getElementById('g2-score').textContent = `المطابقات: ${g2MatchedIds.length} / ٥`;
+
+                if (g2MatchedIds.length === g2Pairs.length) {
+                    const fb = document.getElementById('g2-feedback');
+                    fb.classList.remove('hidden');
+                    fb.textContent = '🌟 رائع! لقد طابقت جميع المصطلحات الفقهية بنجاح!';
+                }
+            } else {
+                playTone('wrong');
+                const dBtn = document.getElementById('g2-def-' + defId);
+                dBtn.classList.add('bg-rose-100', 'border-rose-400');
+                setTimeout(() => dBtn.classList.remove('bg-rose-100', 'border-rose-400'), 500);
+            }
+        }
+
+        /* --- اللعبة ٣: إكمال الفراغات --- */
+        const g3Words = ["رضا الطرفين", "إيجابا", "قبولا", "تمييز المتعاقدين", "بكلام أجنبي"];
+        let g3Filled = {};
+
+        function initGame3() {
+            g3Filled = {};
+            document.getElementById('g3-feedback').classList.add('hidden');
+            renderGame3();
+        }
+
+        function renderGame3() {
+            const bankDiv = document.getElementById('g3-wordbank');
+            const usedWords = Object.values(g3Filled);
+            const available = g3Words.filter(w => !usedWords.includes(w));
+
+            bankDiv.innerHTML = available.length > 0 
+                ? available.map(w => `<button onclick="fillNextBlank('${w}')" class="pixar-btn btn-gold px-4 py-2 text-sm sm:text-base">${w}</button>`).join('')
+                : '<span class="text-emerald-700 font-bold">تم استخدام جميع الكلمات!</span>';
+
+            const makeSlot = (idx) => {
+                const val = g3Filled[idx];
+                if (val) {
+                    return `<span onclick="clearBlank(${idx})" class="cursor-pointer inline-block bg-purple-600 text-white font-sans font-bold text-base px-3 py-0.5 rounded-xl mx-1 shadow hover:bg-rose-600" title="اضغط للإزالة">${val}</span>`;
+                }
+                return `<span class="inline-block min-w-[110px] border-b-4 border-dashed border-purple-400 bg-purple-50 text-purple-400 text-center font-sans text-sm px-2 py-0.5 rounded-lg mx-1">(${idx})</span>`;
+            };
+
+            document.getElementById('g3-text').innerHTML = `
+                <p>١. الركن الحقيقي للزواج هو ${makeSlot(1)}، وتوافق ارادتهما في الارتباط.</p>
+                <p>٢. فما صدر أولا من أحد المتعاقدين للتعبير عن ارادته في إنشاء الصلة الزوجية يسمى ${makeSlot(2)}، وما صدر ثانيا يسمى ${makeSlot(3)}.</p>
+                <p>٣. من شروط الإيجاب والقبول: ${makeSlot(4)}، واتحاد مجلس الإيجاب والقبول بمعنى ألا يفصل بينهما ${makeSlot(5)}.</p>
+            `;
+
+            if (Object.keys(g3Filled).length === 5) {
+                const correctMap = { 1: "رضا الطرفين", 2: "إيجابا", 3: "قبولا", 4: "تمييز المتعاقدين", 5: "بكلام أجنبي" };
+                const isWin = Object.keys(correctMap).every(k => g3Filled[k] === correctMap[k]);
+                const fb = document.getElementById('g3-feedback');
+                fb.classList.remove('hidden');
+                if (isWin) {
+                    playTone('correct');
+                    fb.className = 'mt-4 p-4 rounded-2xl font-black text-center text-lg bg-emerald-100 text-emerald-800';
+                    fb.textContent = '🎉 أحسنت! إكمال دقيق وصحيح للنص الفقهي!';
+                } else {
+                    playTone('wrong');
+                    fb.className = 'mt-4 p-4 rounded-2xl font-bold text-center text-base bg-rose-100 text-rose-800';
+                    fb.textContent = '❌ بعض الكلمات في غير موضعها الصحيح، اضغط على الكلمة لإزالتها وإعادة المحاولة.';
+                }
+            }
+        }
+
+        function fillNextBlank(word) {
+            playTone('click');
+            for (let i = 1; i <= 5; i++) {
+                if (!g3Filled[i]) {
+                    g3Filled[i] = word;
+                    break;
+                }
+            }
+            renderGame3();
+        }
+
+        function clearBlank(idx) {
+            playTone('click');
+            delete g3Filled[idx];
+            document.getElementById('g3-feedback').classList.add('hidden');
+            renderGame3();
+        }
+
+        /* --- اللعبة ٤: ينعقد أم لا ينعقد؟ --- */
+        const g4Scenarios = [
+            { text: "عقد زواج صدر فيه الإيجاب من الولي والقبول من الزوج العاقل المميز في مجلس واحد دون فاصل أجنبي.", valid: true, reason: "صحيح! لتوافر ركني الإيجاب والقبول وشروطهما من التمييز واتحاد المجلس." },
+            { text: "عقد زواج كان أحد المتعاقدين فيه مجنوناً فاقداً للتمييز.", valid: false, reason: "لا ينعقد! لأن من شروط الإيجاب والقبول تمييز المتعاقدين، والمجنون لا يصح عقده." },
+            { text: "أوجب الولي الزواج، ثم انشغل الزوج بحديث طويل أجنبي عن العقد ثم قبل بعد ذلك.", valid: false, reason: "لا ينعقد! لاختلال شرط اتحاد مجلس الإيجاب والقبول بالفصل بكلام أجنبي." },
+            { text: "أجرى عقد الزواج طفل صغير لا يميز.", valid: false, reason: "لا ينعقد! لأن الصغير الذي لا يميز لا ينعقد زواجه." },
+            { text: "توافق الإيجاب والقبول بعبارات دالة على الرضا والموافقة في مجلس العقد دون إعراض أو تشاغل.", valid: true, reason: "ينعقد الزواج! لتحقق الرضا والتعبير الصحيح واتحاد المجلس." }
+        ];
+        let g4Index = 0;
+        let g4Points = 0;
+
+        function initGame4() {
+            g4Index = 0;
+            g4Points = 0;
+            document.getElementById('g4-score').textContent = '0';
+            showGame4Scenario();
+        }
+
+        function showGame4Scenario() {
+            const item = g4Scenarios[g4Index];
+            document.getElementById('g4-counter').textContent = `الحالة ${g4Index + 1} من ${g4Scenarios.length}`;
+            document.getElementById('g4-question').textContent = item.text;
+            document.getElementById('g4-feedback').classList.add('hidden');
+            document.getElementById('g4-next-btn').classList.add('hidden');
+            document.getElementById('g4-buttons').classList.remove('pointer-events-none', 'opacity-60');
+        }
+
+        function answerGame4(userChoice) {
+            const item = g4Scenarios[g4Index];
+            const fb = document.getElementById('g4-feedback');
+            fb.classList.remove('hidden');
+            document.getElementById('g4-buttons').classList.add('pointer-events-none', 'opacity-60');
+
+            if (userChoice === item.valid) {
+                playTone('correct');
+                g4Points += 20;
+                document.getElementById('g4-score').textContent = g4Points;
+                fb.className = 'mt-5 p-4 rounded-2xl font-bold text-base bg-emerald-100 text-emerald-800';
+                fb.textContent = '✅ إجابة صحيحة! ' + item.reason;
+            } else {
+                playTone('wrong');
+                fb.className = 'mt-5 p-4 rounded-2xl font-bold text-base bg-rose-100 text-rose-800';
+                fb.textContent = '❌ إجابة خاطئة! ' + item.reason;
+            }
+
+            const nextBtn = document.getElementById('g4-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = (g4Index < g4Scenarios.length - 1) ? 'الحالة التالية ⬅️' : '🔄 إعادة التحدي من البداية';
+        }
+
+        function nextGame4() {
+            playTone('click');
+            if (g4Index < g4Scenarios.length - 1) {
+                g4Index++;
+                showGame4Scenario();
+            } else {
+                initGame4();
+            }
+        }
+
+        /* =========================================================
+           5. الاختبار التفاعلي (5 أسئلة اختيار من متعدد بـ 3 خيارات)
+           ========================================================= */
+        const quizData = [
+            {
+                q: "١. ما هو الركن الحقيقي للزواج كما ورد في الدرس؟",
+                options: [
+                    "أ. رضا الطرفين وتوافق إرادتهما في الارتباط",
+                    "ب. كثرة الشهود في مجلس العقد",
+                    "ج. كتابة العقد في السجلات الرسمية فقط"
+                ],
+                correct: 0
+            },
+            {
+                q: "٢. ماذا يُسمّى ما صدر أولاً من أحد المتعاقدين للتعبير عن إرادته في إنشاء الصلة الزوجية؟",
+                options: [
+                    "أ. قبولاً",
+                    "ب. إيجاباً",
+                    "ج. شرطاً"
+                ],
+                correct: 1
+            },
+            {
+                q: "٣. ماذا يُسمّى ما صدر ثانياً من المتعاقد الآخر من العبارات الدالة على الرضا والموافقة؟",
+                options: [
+                    "أ. إيجاباً",
+                    "ب. إعراضاً",
+                    "ج. قبولاً"
+                ],
+                correct: 2
+            },
+            {
+                q: "٤. ما حكم الزواج إذا كان أحد المتعاقدين مجنوناً أو صغيراً لا يميز؟",
+                options: [
+                    "أ. ينعقد الزواج صحيحاً",
+                    "ب. لا ينعقد الزواج",
+                    "ج. ينعقد إذا وافق الجيران"
+                ],
+                correct: 1
+            },
+            {
+                q: "٥. ما المقصود باتحاد مجلس الإيجاب والقبول؟",
+                options: [
+                    "أ. ألا يفصل بين الإيجاب والقبول بكلام أجنبي أو إعراض وتشاغل بغيره",
+                    "ب. أن يكون المجلس في المسجد حصراً",
+                    "ج. أن يمر يوم كامل بين الإيجاب والقبول"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+
+        function renderQuizQuestion() {
+            const item = quizData[currentQuizIdx];
+            document.getElementById('quiz-progress-text').textContent = `السؤال ${currentQuizIdx + 1} من ${quizData.length}`;
+            document.getElementById('quiz-score-live').textContent = `النتيجة الحالية: ${quizScore}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question-text').textContent = item.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = item.options.map((opt, i) => `
+                <button onclick="selectQuizOption(${i})" id="q-opt-${i}" class="w-full text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 font-extrabold text-slate-800 text-base sm:text-lg shadow-sm transition flex items-center justify-between">
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizOption(selectedIdx) {
+            const item = quizData[currentQuizIdx];
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+
+            // تعطيل الأزرار بعد الاختيار
+            for (let i = 0; i < item.options.length; i++) {
+                const btn = document.getElementById('q-opt-' + i);
+                btn.disabled = true;
+                if (i === item.correct) {
+                    btn.className = 'w-full text-right p-4 sm:p-5 rounded-2xl bg-emerald-500 text-white border-2 border-emerald-600 font-extrabold text-base sm:text-lg shadow flex items-center justify-between';
+                    btn.innerHTML += '<span>✅</span>';
+                } else if (i === selectedIdx) {
+                    btn.className = 'w-full text-right p-4 sm:p-5 rounded-2xl bg-rose-500 text-white border-2 border-rose-600 font-extrabold text-base sm:text-lg shadow flex items-center justify-between';
+                    btn.innerHTML += '<span>❌</span>';
+                }
+            }
+
+            if (selectedIdx === item.correct) {
+                playTone('correct');
+                quizScore += 20;
+                document.getElementById('quiz-score-live').textContent = `النتيجة الحالية: ${quizScore}`;
+                fb.className = 'p-4 rounded-2xl font-extrabold text-center text-base mb-4 bg-emerald-100 text-emerald-800';
+                fb.textContent = '🌟 أحسنت! إجابة صحيحة وموفقة.';
+            } else {
+                playTone('wrong');
+                fb.className = 'p-4 rounded-2xl font-extrabold text-center text-base mb-4 bg-rose-100 text-rose-800';
+                fb.textContent = '💡 إجابة غير صحيحة، لاحظ الإجابة الصحيحة المظللة بالأخضر.';
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = (currentQuizIdx < quizData.length - 1) ? 'السؤال التالي ⬅️' : 'عرض النتيجة النهائية 🏆';
+        }
+
+        function nextQuizQuestion() {
+            playTone('click');
+            if (currentQuizIdx < quizData.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            playTone('correct');
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-final-score').textContent = `${quizScore} / 100`;
+
+            let msg = '';
+            if (quizScore === 100) msg = 'ما شاء الله! درجة كاملة تدل على فهمك وحفظك المتقن للدرس.';
+            else if (quizScore >= 80) msg = 'ممتاز جداً! أداء رائع، واصل المراجعة لتبلغ الدرجة الكاملة.';
+            else if (quizScore >= 60) msg = 'جيد! ننصحك بمراجعة قسم المادة الدراسية ثم إعادة المحاولة.';
+            else msg = 'تحتاج إلى مزيد من المراجعة والحفظ، ارجع إلى المادة الدراسية وحاول مجدداً.';
+
+            document.getElementById('quiz-result-message').textContent = msg;
+        }
+
+        function resetQuiz() {
+            playTone('click');
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        /* =========================================================
+           6. تهيئة التطبيق عند التحميل
+           ========================================================= */
+        window.onload = function() {
+            initGame1();
+            initGame2();
+            initGame3();
+            initGame4();
+            renderQuizQuestion();
+        };
+    </script>
+</body>
+</html>
